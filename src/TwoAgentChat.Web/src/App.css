@@ -1,0 +1,169 @@
+.chat-shell {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 2rem auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.chat-header {
+  background: linear-gradient(120deg, #ffe9bf 0%, #ffd6a5 32%, #ffcad4 100%);
+  border: 1px solid #d2b48c;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  color: #2b2b2b;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.chat-header h1 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+  color: #242424;
+}
+
+.status {
+  margin: 0;
+  align-self: end;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1rem;
+}
+
+.composer,
+.timeline {
+  background: #fff9f2;
+  border: 1px solid #dcc7a1;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.composer {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.composer label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5d4a2f;
+}
+
+.composer textarea,
+.composer input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cdb389;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  background: #fff;
+}
+
+.composer button {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #335c67;
+  color: #f8f8f8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.composer button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0;
+  color: #8b1e3f;
+  font-size: 0.9rem;
+}
+
+.timeline {
+  min-height: 65vh;
+  max-height: 75vh;
+  overflow: auto;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.empty {
+  margin: 0;
+  color: #7a6b56;
+}
+
+.bubble {
+  border-radius: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  line-height: 1.35;
+  max-width: 90%;
+  animation: bubble-in 220ms ease-out;
+}
+
+.bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.bubble-user {
+  justify-self: end;
+  background: #d5f2ea;
+  border: 1px solid #97d5c4;
+}
+
+.bubble-assistant {
+  justify-self: start;
+  background: #ffe8c6;
+  border: 1px solid #e8be83;
+}
+
+.bubble-system {
+  justify-self: center;
+  background: #f1efe9;
+  border: 1px dashed #bdaf95;
+  color: #5d5647;
+  font-size: 0.92rem;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .chat-shell {
+    width: calc(100% - 1rem);
+    margin: 0.5rem auto;
+  }
+
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    min-height: 50vh;
+    max-height: 55vh;
+  }
+}
